@@ -13,6 +13,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
@@ -40,17 +41,28 @@ public class HotelRatingService {
                 throw new HotelNotFoundException("Hotel not found, please check provided hotelId");
             ratingReview.setHotel(hotelOptional.get());
             ratingReview.setRating(ratingReviewDto.getRating());
-            ratingReview.setReview(ratingReview.getReview());
+            ratingReview.setReview(ratingReviewDto.getReview());
             ratingReviewRepository.save(ratingReview);
             updateHotelOverallRating(hotelOptional.get());
         }
         return ratingReview;
     }
 
+    /**
+     * Average of all non-null ratings, rounded to one decimal place.
+     * Returns 0.0 when there is nothing to average.
+     */
+    static Double calculateAverageRating(List<RatingReview> reviews) {
+        double average = reviews.stream()
+                .map(RatingReview::getRating)
+                .filter(Objects::nonNull)
+                .collect(Collectors.averagingDouble(Double::doubleValue));
+        return Math.round(average * 10.0) / 10.0;
+    }
+
     private void updateHotelOverallRating(Hotel hotel) {
         List<RatingReview> ratingReviewList = ratingReviewRepository.findAllByHotel(hotel);
-        Double averageRating = ratingReviewList.stream().collect(Collectors.averagingDouble(RatingReview::getRating));
-        hotel.setOverallRating(averageRating);
+        hotel.setOverallRating(calculateAverageRating(ratingReviewList));
         hotelRepository.save(hotel);
     }
 
