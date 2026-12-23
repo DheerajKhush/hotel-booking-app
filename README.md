@@ -1,6 +1,6 @@
 <div align="center">
 
-# Hotel Booking API
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0D1117,100:6C5CE7&height=170&section=header&text=Hotel%20Booking%20API&fontColor=ffffff&fontSize=44&desc=Hotel%20search%20and%20reviews%20on%20Spring%20Boot%20and%20PostgreSQL&descAlignY=65" alt="Hotel Booking API" />
 
 **A REST backend for hotel search, filtering and user reviews, with ratings that roll up into each hotel's overall score.**
 
@@ -41,7 +41,8 @@ Booking sites all share the same core: search by city and amenities, then trust 
 ## Architecture
 
 ```mermaid
-flowchart TD
+%%{init: {'theme':'dark','themeVariables':{'primaryColor':'#6C5CE7','primaryTextColor':'#fff','lineColor':'#6C5CE7'}}}%%
+flowchart LR
   Client[Client / Swagger UI] --> HC[HotelController /hotel]
   Client --> UC[UserController /users]
   HC --> HS[HotelService]
