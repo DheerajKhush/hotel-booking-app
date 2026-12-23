@@ -13,7 +13,7 @@
 
 </div>
 
-> Screenshot: _placeholder - add a capture of the Swagger UI here (`docs/swagger-ui.png`)._
+<!-- > Screenshot: _placeholder - add a capture of the Swagger UI here (`docs/swagger-ui.png`)._ -->
 
 ## Why this project
 
